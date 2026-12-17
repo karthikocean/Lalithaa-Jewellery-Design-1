@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
 const scenePromiseCache = new Map();
 const snapshotCache = new Map();
 const holeMetricsCache = new Map();
@@ -136,7 +138,7 @@ export function loadCachedGlb(url, onProgress) {
             listeners.forEach((cb) => cb(pct));
           } else if (evt.loaded > 0) {
             // Fallback estimate if Content-Length header is absent
-            const approxPct = Math.min(95, Math.round((evt.loaded / (75 * 1024 * 1024)) * 100));
+            const approxPct = Math.min(95, Math.round((evt.loaded / (4 * 1024 * 1024)) * 100));
             if (approxPct > lastProgress) {
               lastProgress = approxPct;
               listeners.forEach((cb) => cb(approxPct));

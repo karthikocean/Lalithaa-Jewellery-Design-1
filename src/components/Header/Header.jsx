@@ -38,9 +38,26 @@ const NAV_LINKS = [
 function Header({ activePage = 'home' }) {
   const headerRef = useRef(null);
   const dropdownRef = useRef(null);
+  const closeTimeoutRef = useRef(null);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileCollectionsOpen, setMobileCollectionsOpen] = useState(false);
+
+  const openCollections = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setCollectionsOpen(true);
+  };
+
+  const scheduleCloseCollections = () => {
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    closeTimeoutRef.current = setTimeout(() => {
+      setCollectionsOpen(false);
+      closeTimeoutRef.current = null;
+    }, 150);
+  };
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -82,6 +99,7 @@ function Header({ activePage = 'home' }) {
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     };
   }, []);
 
@@ -133,8 +151,8 @@ function Header({ activePage = 'home' }) {
                     key={item.label}
                     className="nav-item nav-item-dropdown"
                     ref={dropdownRef}
-                    onMouseEnter={() => setCollectionsOpen(true)}
-                    onMouseLeave={() => setCollectionsOpen(false)}
+                    onMouseEnter={openCollections}
+                    onMouseLeave={scheduleCloseCollections}
                   >
                     <button
                       type="button"

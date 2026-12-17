@@ -5,7 +5,9 @@ import { ArrowRight } from 'lucide-react';
 import heroBackground from '../../assets/banner/hero-background.png';
 import heroSatinCloth from '../../assets/banner/hero-satin-cloth.png';
 import leftVideo from '../../assets/banner/left-women.mp4';
+import leftPoster from '../../assets/banner/left-women-poster.jpg';
 import rightVideo from '../../assets/banner/right-video.mp4';
+import rightPoster from '../../assets/banner/right-video-poster.jpg';
 import './HeroBanner.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -299,6 +301,7 @@ function HeroBanner({ header }) {
       <div ref={jewelleryRef} className="hero-jewellery-layer">
         <video
           src={rightVideo}
+          poster={rightPoster}
           muted
           loop
           autoPlay
@@ -313,6 +316,7 @@ function HeroBanner({ header }) {
       <div ref={womanRef} className="hero-woman-layer" style={{ transform: "translate(1px, 0px)" }}>
         <video
           src={leftVideo}
+          poster={leftPoster}
           muted
           loop
           autoPlay
