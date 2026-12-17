@@ -1,0 +1,199 @@
+.enquiry-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(4, 5, 8, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: centerBackdropIn 0.25s ease;
+}
+
+.enquiry-modal {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 20px;
+  padding: 28px 28px 26px;
+  background: linear-gradient(170deg, #12151b 0%, #090b0f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.88);
+  color: #FFFFFF;
+}
+
+.enquiry-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #EAE8E3;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.enquiry-close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+}
+
+.enquiry-header {
+  margin-bottom: 18px;
+}
+
+.enquiry-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 6px;
+}
+
+.enquiry-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.enquiry-product-chip {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.enquiry-chip-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.enquiry-chip-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.enquiry-chip-sku {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.enquiry-chip-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.enquiry-chip-price {
+  font-size: 12.5px;
+  color: #CFCBC2;
+}
+
+.enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.enquiry-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.enquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enquiry-field span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.enquiry-field input,
+.enquiry-field select,
+.enquiry-field textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(6, 7, 9, 0.85);
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.enquiry-field input:focus,
+.enquiry-field select:focus,
+.enquiry-field textarea:focus {
+  border-color: #FFFFFF;
+}
+
+.enquiry-submit-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #090C0F;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.enquiry-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.94);
+}
+
+.enquiry-success {
+  padding: 20px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.enquiry-success-icon {
+  color: #FFFFFF;
+}
+
+.enquiry-success-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #CFCBC2;
+  max-width: 38ch;
+}
+
+@media (max-width: 600px) {
+  .enquiry-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,116 @@
+.glb-viewer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.glb-viewer:active {
+  cursor: grabbing;
+}
+
+.glb-poster-img {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+  filter:
+    brightness(1.04)
+    drop-shadow(0 20px 26px rgba(0, 0, 0, 0.88))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.14));
+}
+
+.glb-poster-img.is-hidden {
+  opacity: 0;
+}
+
+.glb-canvas-host {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.glb-viewer.is-ready .glb-canvas-host {
+  opacity: 1;
+}
+
+.glb-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.glb-loading-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #EAE8E3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.glb-loading-spinner {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #FFFFFF;
+  animation: glbSpin 0.8s linear infinite;
+}
+
+@keyframes glbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.glb-controls-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(234, 232, 227, 0.78);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.glb-viewer:hover .glb-controls-hint {
+  opacity: 1;
+}
