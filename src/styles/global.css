@@ -1,0 +1,90 @@
+:root {
+  --bg-primary: #090C0F;
+  --bg-secondary: #101317;
+  --gold-primary: #D4AF37;
+  --gold-highlight: #F2CE65;
+  --gold-muted: rgba(212, 175, 55, 0.45);
+  --text-heading: #F5F3EF;
+  --text-body: #D1CFCA;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-primary);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid var(--gold-highlight);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Shared Hero-Matched Typography & Reveal Primitives */
+.reveal-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.reveal-title-white .reveal-char {
+  color: var(--text-heading);
+}
+
+.reveal-title-gold {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.reveal-title-gold .reveal-char {
+  color: var(--gold-highlight);
+  background: linear-gradient(135deg, #f5d87a 0%, #d4af37 55%, #c59b27 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.reveal-desc-line {
+  display: block;
+  will-change: transform, opacity, filter;
+}
+
+.reveal-eyebrow-line,
+.reveal-lotus-line {
+  transform-origin: center;
+}
+

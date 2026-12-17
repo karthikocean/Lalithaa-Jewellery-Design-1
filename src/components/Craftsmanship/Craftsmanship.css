@@ -1,0 +1,574 @@
+.craft-section {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 980px;
+  background-color: #090C0F;
+  padding: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  isolation: isolate;
+}
+
+.craft-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.craft-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+.craft-bg-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      #090C0F 0%,
+      rgba(9, 12, 15, 0.25) 14%,
+      rgba(9, 12, 15, 0) 28%,
+      rgba(9, 12, 15, 0) 86%,
+      #090C0F 100%);
+}
+
+.craft-top-wave {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: clamp(52px, 4.6vw, 74px);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.craft-wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.craft-wave-crest {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid #FFFFFF;
+  background-color: #090C0F;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.42);
+}
+
+.craft-inner {
+  position: static;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: clamp(32px, 3.2vw, 52px) clamp(24px, 4.2vw, 72px) 0;
+}
+
+/* Section Header */
+.craft-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.craft-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  width: 100%;
+  max-width: 420px;
+  font-family: var(--font-sans);
+  font-size: clamp(10.5px, 0.82vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #EAE8E3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.craft-eyebrow-line {
+  flex: 1;
+  max-width: clamp(36px, 4.5vw, 72px);
+  height: 1px;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.65),
+      rgba(255, 255, 255, 0.12));
+}
+
+.craft-title {
+  margin-top: clamp(8px, 0.9vw, 14px);
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 3.6vw, 58px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: #FFFFFF;
+}
+
+.craft-title-italic {
+  font-style: italic;
+}
+
+.craft-subtitle {
+  margin-top: clamp(6px, 0.7vw, 10px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(15px, 1.25vw, 20px);
+  line-height: 1.35;
+  color: #EDE9E0;
+  letter-spacing: 0.01em;
+}
+
+.craft-lotus-divider {
+  margin-top: clamp(10px, 1vw, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 62%;
+  max-width: 340px;
+}
+
+.craft-lotus-line {
+  flex: 1;
+  height: 1px;
+  transform-origin: center;
+}
+
+.craft-lotus-line-left {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.7) 100%);
+}
+
+.craft-lotus-line-right {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0) 100%);
+}
+
+.craft-lotus-svg {
+  flex-shrink: 0;
+  width: clamp(22px, 1.8vw, 28px);
+  height: auto;
+}
+
+/* Desktop Spotlight-Aligned Stage */
+.craft-stage-grid {
+  position: static;
+  width: 100%;
+  flex: 1;
+}
+
+.craft-visual-col {
+  position: static;
+}
+
+.craft-bangle-lineup {
+  position: static;
+}
+
+.craft-bangle-step-group {
+  display: contents;
+}
+
+.craft-bangle-slot {
+  position: absolute;
+  bottom: 29%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.craft-bangle-step-group:nth-child(1) .craft-bangle-slot {
+  left: 14.5%;
+}
+
+.craft-bangle-step-group:nth-child(2) .craft-bangle-slot {
+  left: 33.5%;
+}
+
+.craft-bangle-step-group:nth-child(3) .craft-bangle-slot {
+  left: 54%;
+}
+
+.craft-bangle-step-group:nth-child(4) .craft-bangle-slot {
+  left: 73.5%;
+}
+
+.craft-bangle-arrow {
+  position: absolute;
+  bottom: 43%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: opacity;
+}
+
+.craft-bangle-arrow[data-arrow="craft"] {
+  left: 24%;
+}
+
+.craft-bangle-arrow[data-arrow="set"] {
+  left: 43.8%;
+}
+
+.craft-bangle-arrow[data-arrow="finish"] {
+  left: 63.8%;
+}
+
+.craft-bangle-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  will-change: opacity, transform;
+}
+
+/* Balanced ascending scale from sketch to finished masterpiece */
+.craft-bangle-design {
+  width: clamp(104px, 10vw, 156px);
+}
+
+.craft-bangle-craft {
+  width: clamp(114px, 11.2vw, 174px);
+}
+
+.craft-bangle-set {
+  width: clamp(126px, 12.4vw, 192px);
+}
+
+.craft-bangle-finish {
+  width: clamp(138px, 13.6vw, 212px);
+}
+
+.craft-bangle-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.craft-bangle-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -2%;
+  height: 12px;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0) 75%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.craft-bangle-reflection {
+  position: absolute;
+  top: 95%;
+  left: 0;
+  width: 100%;
+  height: 54%;
+  z-index: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: scaleY(-1);
+  opacity: 0.3;
+  filter: blur(1.2px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.25) 45%,
+      rgba(0, 0, 0, 0) 82%);
+  mask-image: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.25) 45%,
+      rgba(0, 0, 0, 0) 82%);
+}
+
+.craft-bangle-caption {
+  position: absolute;
+  top: calc(100% + clamp(16px, 1.5vw, 24px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 18vw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  will-change: opacity;
+}
+
+.craft-bangle-title {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.45vw, 24px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-heading);
+  letter-spacing: 0.02em;
+}
+
+.craft-bangle-desc {
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 0.92vw, 15px);
+  line-height: 1.28;
+  color: var(--text-body);
+  max-width: 21ch;
+}
+
+/* Right Circular Tabs (Title Centered Below Each Circle) */
+.craft-steps-col {
+  position: absolute;
+  right: clamp(24px, 4.2vw, 72px);
+  top: 56%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(16px, 1.8vw, 28px);
+}
+
+.craft-steps-rail {
+  position: absolute;
+  left: 0;
+  top: 4%;
+  bottom: 4%;
+  width: 1px;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.34) 20%,
+      rgba(255, 255, 255, 0.34) 80%,
+      rgba(255, 255, 255, 0) 100%);
+}
+
+.craft-steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.15vw, 18px);
+}
+
+.craft-stage-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  will-change: opacity;
+}
+
+.craft-step-thumb {
+  width: clamp(54px, 4.3vw, 68px);
+  height: clamp(54px, 4.3vw, 68px);
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #090C0F;
+  will-change: transform;
+}
+
+.craft-step-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.035);
+  display: block;
+}
+
+.craft-step-title {
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-body);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+  .craft-stage-grid {
+    gap: 16px;
+  }
+
+  .craft-bangle-design {
+    width: 88px;
+  }
+
+  .craft-bangle-craft {
+    width: 102px;
+  }
+
+  .craft-bangle-set {
+    width: 116px;
+  }
+
+  .craft-bangle-finish {
+    width: 134px;
+  }
+
+  .craft-bangle-desc {
+    font-size: 11px;
+    max-width: 16ch;
+  }
+
+  .craft-step-thumb {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 767px) {
+  .craft-section {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    padding: 30px 0 34px;
+  }
+
+  .craft-header {
+    margin-bottom: 14px;
+  }
+
+  .craft-title {
+    font-size: clamp(26px, 7.2vw, 34px);
+  }
+
+  .craft-subtitle {
+    font-size: 14px;
+  }
+
+  .craft-stage-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .craft-bangle-lineup {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .craft-bangle-step-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .craft-bangle-slot {
+    position: static;
+    transform: none;
+  }
+
+  .craft-bangle-arrow {
+    position: static;
+    transform: none;
+    margin-bottom: 36px;
+  }
+
+  .craft-bangle-arrow svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .craft-bangle-design {
+    width: 56px;
+  }
+
+  .craft-bangle-craft {
+    width: 64px;
+  }
+
+  .craft-bangle-set {
+    width: 74px;
+  }
+
+  .craft-bangle-finish {
+    width: 88px;
+  }
+
+  .craft-bangle-caption {
+    position: static;
+    transform: none;
+    max-width: none;
+    margin-top: 8px;
+    min-height: 28px;
+  }
+
+  .craft-bangle-title {
+    font-size: 14px;
+  }
+
+  .craft-bangle-desc {
+    display: none;
+  }
+
+  .craft-steps-col {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .craft-steps-rail {
+    display: none;
+  }
+
+  .craft-steps-list {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .craft-stage-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .craft-step-thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .craft-step-title {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,565 @@
+.hero-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 2.20 / 1;
+  min-height: 520px;
+  max-height: 880px;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+      rgba(9, 12, 15, 0) 0%,
+      rgba(9, 12, 15, 0.65) 65%,
+      #090C0F 100%);
+}
+
+/* Layer 0: Main Background */
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Layer 1: Subtle Background Lighting */
+.hero-lighting-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 48% at 50% 52%,
+      rgba(212, 175, 55, 0.055) 0%,
+      rgba(16, 19, 23, 0) 70%),
+    radial-gradient(ellipse 28% 45% at 80% 56%,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(9, 12, 15, 0) 72%),
+    linear-gradient(180deg,
+      rgba(9, 12, 15, 0.55) 0%,
+      rgba(9, 12, 15, 0) 18%,
+      rgba(9, 12, 15, 0) 85%,
+      rgba(9, 12, 15, 0.35) 100%);
+}
+
+/* Layer 2: Foreground Satin Cloth (behind right-side platform & necklace) */
+.hero-satin-layer {
+  position: absolute;
+  left: -1%;
+  bottom: -1%;
+  width: 102%;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.45) 38%,
+      rgba(0, 0, 0, 0.95) 58%,
+      rgba(0, 0, 0, 1) 100%);
+  mask-image: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.45) 38%,
+      rgba(0, 0, 0, 0.95) 58%,
+      rgba(0, 0, 0, 1) 100%);
+}
+
+.hero-satin-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Layer 3: Cylindrical Stone Platform (in front of satin cloth) */
+.hero-platform {
+  position: absolute;
+  right: 7%;
+  bottom: 3%;
+  width: 26.8%;
+  height: 24%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-platform-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 36%;
+  border-radius: 50%;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 88% 78% at 50% 48%,
+      #27292d 0%,
+      #1a1c20 55%,
+      #101215 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.06),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.75);
+}
+
+.hero-bust-shadow {
+  position: absolute;
+  left: 26%;
+  top: 28%;
+  width: 46%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.55) 60%,
+      rgba(0, 0, 0, 0) 100%);
+  filter: blur(3px);
+}
+
+.hero-ring-shadow {
+  position: absolute;
+  right: 11%;
+  top: 46%;
+  width: 18%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0) 100%);
+  filter: blur(2px);
+}
+
+.hero-platform-body {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  width: 100%;
+  height: 82%;
+  z-index: 1;
+  border-radius: 0 0 50% 50% / 0 0 22% 22%;
+  background:
+    radial-gradient(ellipse 120% 45% at 50% 0%,
+      rgba(255, 255, 255, 0.06) 0%,
+      transparent 55%),
+    linear-gradient(90deg,
+      #0c0e11 0%,
+      #1b1d21 22%,
+      #23262b 45%,
+      #17191c 74%,
+      #0a0c0e 100%);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.78);
+}
+
+/* Layer 4: Jewellery Display (in front of satin cloth & resting on platform) */
+.hero-jewellery-layer {
+  position: absolute;
+  right: 4%;
+  bottom: 18%;
+  width: 32%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-necklace-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 46% center;
+  mix-blend-mode: lighten;
+  filter: brightness(0.94) contrast(1.06);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, transparent 4%, #000 16%, #000 84%, transparent 96%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, transparent 5%, #000 18%, #000 78%, transparent 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, transparent 4%, #000 16%, #000 84%, transparent 96%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, transparent 5%, #000 18%, #000 78%, transparent 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-necklace-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* Layer 5: Woman Video Portrait */
+.hero-woman-layer {
+  position: absolute;
+  left: 0%;
+  bottom: 0;
+  width: 40%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-woman-video {
+  height: 100%;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 48% 18%;
+  mix-blend-mode: lighten;
+  filter: brightness(0.94) contrast(1.06);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, transparent 4%, #000 16%, #000 90%, transparent 98%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, transparent 3%, #000 14%, #000 66%, transparent 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, transparent 4%, #000 16%, #000 90%, transparent 98%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, transparent 3%, #000 14%, #000 66%, transparent 86%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-woman-img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+}
+
+/* Layer 6: Hero Text and CTA */
+.hero-content-layer {
+  position: absolute;
+  left: 51.5%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: clamp(270px, 26%, 440px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content-layer::before {
+  content: '';
+  position: absolute;
+  inset: -44px -56px;
+  background: radial-gradient(ellipse at center,
+      rgba(6, 8, 11, 0.72) 0%,
+      rgba(6, 8, 11, 0.34) 54%,
+      transparent 80%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1vw, 16px);
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: clamp(10.5px, 0.8vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: #EAE8E3;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.eyebrow-line {
+  flex: 1;
+  max-width: clamp(36px, 4.2vw, 68px);
+  height: 1px;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.65),
+      rgba(255, 255, 255, 0.12));
+}
+
+.hero-title {
+  margin-top: clamp(10px, 1.1vw, 18px);
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 3.8vw, 66px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  perspective: 800px;
+}
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero-title-white .hero-char {
+  color: #FFFFFF;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.88);
+}
+
+.hero-title-gold {
+  font-style: italic;
+  font-weight: 500;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.88));
+}
+
+.hero-title-gold .hero-char {
+  color: #FAF8F4;
+  background: linear-gradient(135deg, #FFFFFF 0%, #ECEAE4 55%, #D5D2CA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc-line {
+  display: block;
+  will-change: transform, opacity, filter;
+}
+
+.eyebrow-line,
+.lotus-line {
+  transform-origin: center;
+}
+
+.hero-lotus-divider {
+  margin-top: clamp(8px, 0.85vw, 14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 82%;
+}
+
+.lotus-line {
+  flex: 1;
+  height: 1px;
+}
+
+.lotus-line-left {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.7) 100%);
+}
+
+.lotus-line-right {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0) 100%);
+}
+
+.lotus-svg {
+  flex-shrink: 0;
+  width: clamp(22px, 1.8vw, 28px);
+  height: auto;
+}
+
+.hero-description {
+  margin-top: clamp(10px, 1vw, 16px);
+  font-family: var(--font-serif);
+  font-size: clamp(15px, 1.3vw, 22px);
+  line-height: 1.4;
+  font-weight: 500;
+  color: #EDE9E0;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.88);
+}
+
+.hero-cta-wrap {
+  margin-top: clamp(14px, 1.55vw, 26px);
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(10px, 0.85vw, 14px) clamp(22px, 1.95vw, 32px);
+  border-radius: 9999px;
+  border: 1.25px solid rgba(255, 255, 255, 0.58);
+  background: linear-gradient(135deg,
+      rgba(16, 18, 22, 0.9) 0%,
+      rgba(8, 9, 12, 0.95) 100%);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: clamp(15px, 1.2vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-cta-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.cta-arrow {
+  transition: transform 0.3s ease;
+}
+
+.hero-cta-btn:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+  .hero-banner {
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+  }
+
+  .hero-woman-layer {
+    left: -7%;
+    height: 76%;
+    width: auto;
+  }
+
+  .hero-content-layer {
+    top: 52%;
+    width: 34%;
+  }
+
+  .hero-platform {
+    right: 4.5%;
+    width: 28%;
+    height: 21%;
+  }
+
+  .hero-jewellery-layer {
+    right: 5.5%;
+    bottom: 16%;
+    width: 26%;
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 767px) {
+  .hero-banner {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 88px;
+    padding-bottom: 0;
+  }
+
+  .hero-content-layer {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 390px;
+    padding: 12px 20px 24px;
+    z-index: 6;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 9.5vw, 44px);
+  }
+
+  .hero-description {
+    font-size: 17px;
+  }
+
+  .hero-cta-btn {
+    padding: 10px 24px;
+    font-size: 16px;
+  }
+
+  .hero-dots {
+    margin-top: 18px;
+  }
+
+  .hero-woman-layer {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: 420px;
+    margin-top: auto;
+    align-self: flex-start;
+    z-index: 5;
+  }
+
+  .hero-woman-video,
+  .hero-woman-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-platform {
+    right: 4%;
+    bottom: 12px;
+    width: 52%;
+    height: 78px;
+    z-index: 3;
+  }
+
+  .hero-jewellery-layer {
+    right: 4%;
+    bottom: 66px;
+    width: 50%;
+    z-index: 4;
+  }
+
+  .hero-satin-layer {
+    width: 140%;
+    left: -20%;
+    bottom: 0;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(0, 0, 0, 0.9) 55%,
+        rgba(0, 0, 0, 1) 100%);
+    mask-image: linear-gradient(90deg,
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(0, 0, 0, 0.9) 55%,
+        rgba(0, 0, 0, 1) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-cta-btn,
+  .cta-arrow {
+    transition: none;
+  }
+}
