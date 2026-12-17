@@ -162,6 +162,16 @@
   z-index: 20;
 }
 
+/* Invisible hover bridge so moving cursor across the 10px gap doesn't close the menu */
+.collections-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
 .dropdown-link {
   display: block;
   padding: 9px 18px;
